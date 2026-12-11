@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import { GradeParams } from "../../lighthouse/grade";
 
-export type StinkLight = "day" | "interior" | "tunnel" | "clean" | "night" | "cellar" | "sunset" | "school";
+export type StinkLight = "day" | "interior" | "tunnel" | "clean" | "night" | "cellar" | "sunset" | "school" | "nightcity";
 export type Preset = {
   skyTop: string; skyMid: string; skyHor: string; sunGlow: string; cloudLit: string; cloudShade: string; cloudCover: number; sunDisc: number;
   keyAz: number; keyEl: number; keyCol: string; keyI: number;
@@ -76,6 +76,14 @@ export const PRESETS: Record<StinkLight, Preset> = {
     hdri: "soft", envI: 0.35, fog: "#e08a7a", fogNear: 70, fogFar: 520,
     practical: 0.6, pointLights: 0, shaft: 0,
     grade: GRADE_STINK_DAY, bloom: { intensity: 0.8, threshold: 0.82 }, exposure: 1.02, charTint: [1.1, 0.96, 0.9],
+  },
+  // rooftop fight at night: cool moon key, indigo sky with a violet city-glow horizon, lit windows below
+  nightcity: {
+    skyTop: "#070a26", skyMid: "#1c1d52", skyHor: "#6a3e78", sunGlow: "#b8c4ff", cloudLit: "#6a6aa8", cloudShade: "#1a1a3a", cloudCover: 0.38, sunDisc: 1,
+    keyAz: 200, keyEl: 34, keyCol: "#a8bcff", keyI: 1.9, hemiSky: "#5a64b8", hemiGround: "#3a2236", hemiI: 1.25,
+    hdri: "soft", envI: 0.22, fog: "#2a2650", fogNear: 60, fogFar: 460,
+    practical: 1.3, pointLights: 0, shaft: 0,
+    grade: GRADE_STINK_TUN, bloom: { intensity: 1.0, threshold: 0.78 }, exposure: 1.12, charTint: [0.95, 0.97, 1.08],
   },
   // flashback school cafeteria (graded sepia in the compositor)
   school: {

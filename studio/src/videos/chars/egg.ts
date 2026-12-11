@@ -45,13 +45,13 @@ export type EggSpec = {
   skin?: string;
   hair?: { kind: EggHairKind; col: string };
   hat?: EggHat;
-  face?: { chops?: string; moustache?: EggMoustache; beard?: string; specs?: boolean; lashes?: boolean; blush?: boolean; freckles?: boolean; old?: boolean; brow?: string };
+  face?: { chops?: string; moustache?: EggMoustache; beard?: string; specs?: boolean; lashes?: boolean; blush?: boolean; freckles?: boolean; old?: boolean; brow?: string; mark?: string };
   /** bean body. w = max width ÷ head W, h = bean height ÷ head H, legs ÷ head H. band = inner edge band colour (default 15 % darker) */
   body: {
     col: string; w?: number; h?: number; legs?: number; band?: string; lower?: string; lowerK?: number;
     waistcoat?: string; shirt?: string; tie?: { kind: "bow" | "cravat" | "kerchief"; col: string }; buttons?: string; chain?: string; lapels?: boolean;
     tails?: boolean; apron?: string; braces?: string; sleeves?: string; pocket?: boolean; dress?: string; shawl?: string; collar?: string; patch?: string;
-    stout?: boolean; stripes?: string;
+    stout?: boolean; stripes?: string; checks?: [string, string];
   };
   shoes?: string;
   /** default prop when the pose does not name one */
@@ -64,7 +64,7 @@ export type EggMode = "stand" | "walk" | "run" | "point" | "wring" | "hold-nose"
 export type EggExpr = "neutral" | "happy" | "smug" | "gag" | "disgust" | "shocked" | "panic" | "angry" | "wink" | "proud" | "shrug"
   | "worried" | "sad" | "laugh" | "determined" | "talk" | "bored";
 export type EggProp = "hanky" | "paddle" | "gavel" | "plans" | "shovel" | "parasol" | "newspaper" | "stamp" | "tophat" | "curtain" | "bag"
-  | "wheelbarrow" | "cane" | "bucket" | "tally" | "fries" | "nugget" | "none";
+  | "wheelbarrow" | "cane" | "bucket" | "tally" | "fries" | "nugget" | "katana" | "none";
 export type EggMouthOv = "closed" | "mid" | "open" | "wide" | "oo";
 export type EggPose = {
   mode?: EggMode; phase?: number; expr?: EggExpr;
@@ -738,6 +738,7 @@ const drawHead = (g: G, s: EggSpec, o: EggPose, hx: number, hy: number, W: numbe
   }
   if ((fd.blush || s.face?.blush) && !(o.gag ?? fd.gag) && !o.anger) { g.globalAlpha = 0.35; for (const i of [0, 1]) { g.beginPath(); g.ellipse(ex[i] + (i ? 2 : -2) * u, eyeY + 9 * u, 4.6 * u, 2.6 * u, 0, 0, 7); g.fillStyle = "#f08a9a"; g.fill(); } g.globalAlpha = 1; }
   if (s.face?.freckles) for (const i of [0, 1]) for (let k = 0; k < 3; k++) disc(g, [ex[i] + (k - 1) * 2.6 * u, eyeY + 8.5 * u + (k % 2) * 1.2 * u], 0.8 * u, "#d08a6a");
+  if (s.face?.mark) { const mx = ex[0] - 1 * u, my = browY - 7 * u, k = 1.5; g.globalAlpha = 0.9; fillP(g, [[mx - 5 * k * u, my + 3 * k * u], [mx - 2 * k * u, my - 4 * k * u], [mx, my - 1 * k * u], [mx + 2.5 * k * u, my - 6 * k * u], [mx + 5 * k * u, my + 2 * k * u], [mx + 1 * k * u, my + 4 * k * u]], s.face.mark); g.globalAlpha = 1; }
   if (s.face?.old) for (const i of [0, 1]) strokeP(g, ellPts(ex[i] + (i ? 1 : -1) * 5 * u, eyeY + 2 * u, 3 * u, 2.6 * u, i ? -40 : 140, i ? 40 : 220, 6), 1.2 * u);
   if (fd.wrinkle) for (const k of [0, 1]) strokeP(g, [[fx - 2.5 * u, eyeY - 3 * u + k * 2.6 * u], [fx + 1.6 * u, eyeY - 2 * u + k * 2.6 * u]], 1.4 * u);
   const masked = !!o.mask;
@@ -866,6 +867,7 @@ const drawBean = (g: G, r: Rig, s: EggSpec, o: EggPose) => {
   fillP(g, pts, B.col);
   clipTo(g, pts, () => {
     if (B.lower) fillP(g, [[0, Y(1 - (B.lowerK ?? 0.2))], [600, Y(1 - (B.lowerK ?? 0.2)) - (r.f ? 4 * u : 0)], [600, 1000], [0, 1000]], B.lower);
+    if (B.checks) { const c = 8.5 * u; for (let iy = 0; iy * c < h + c; iy++) for (let ix = -40; ix < 40; ix++) { if ((ix + iy) % 2) continue; const x = r.cx + ix * c, y = top + iy * c; fillP(g, [[x, y], [x + c, y], [x + c, y + c], [x, y + c]], B.checks[(ix + iy) % 4 === 0 ? 0 : 1]); } }
     if (B.stripes) for (let k = 0; k < 9; k++) { const y = Y(0.08 + k * 0.105); fillP(g, [[0, y], [600, y - (r.f ? 3 * u : 0)], [600, y + 3.6 * u], [0, y + 3.6 * u]], B.stripes); }
     if (B.waistcoat) {
       const wc: P2[] = [[x0 - 0.27 * r.wMax, Y(0.08)], [x0 - 0.25 * r.wMax, Y(0.8)], [x0, Y(0.9)], [x0 + 0.25 * r.wMax, Y(0.8)], [x0 + 0.27 * r.wMax, Y(0.08)]];
@@ -1058,6 +1060,19 @@ const drawProp = (g: G, r: Rig, s: EggSpec, o: EggPose, kind: EggProp | null, ba
       for (let k = 0; k < 7; k++) { const x = c[0] - 12 * u + k * 4 * u, h = 16 + (k * 7) % 9; shape(g, [[x - 1.6 * u, c[1]], [x + 1.6 * u, c[1]], [x + 1.6 * u + (k - 3) * 0.6 * u, c[1] - h * u], [x - 1.6 * u + (k - 3) * 0.6 * u, c[1] - h * u]], "#f6cc3a", ol * 0.45); }
       const q: P2[] = [[c[0] - 16 * u, c[1] - 4 * u], [c[0] + 16 * u, c[1] - 4 * u], [c[0] + 11 * u, c[1] + 22 * u], [c[0] - 11 * u, c[1] + 22 * u]];
       shape(g, q, "#e23a3a", ol); disc(g, [c[0], c[1] + 9 * u], 4.5 * u, "#f6cc3a");
+      disc(g, H, r.hand, EGG_INK);
+      break;
+    }
+    case "katana": { // sword held up and forward: dark wrapped grip, round guard, long steel blade
+      if (back) return;
+      const ang = r.mode === "point" ? rad(-72) : r.mode === "cheer" ? rad(-150) : r.mode === "jump" ? rad(-78) : r.mode === "sit" ? rad(10) : rad(-58);
+      const d: P2 = [Math.cos(ang), Math.sin(ang)], pp: P2 = [-d[1], d[0]];
+      const at = (k: number, w = 0): P2 => [H[0] + d[0] * k * u + pp[0] * w * u, H[1] + d[1] * k * u + pp[1] * w * u];
+      pole(at(-14), at(10), 5 * u, "#1a1a22");
+      for (const k of [-9, -3, 3]) strokeP(g, [at(k, -2.4), at(k + 3, 2.4)], 1.2 * u, "#c8c0a8");
+      shape(g, ellPts(at(12)[0], at(12)[1], 3.2 * u, 7.5 * u, 0, 360, 14, ang), "#2a2a30", ol * 0.6);
+      const bl: P2[] = [at(14, -2.4), at(92, -2.0), at(104, 0.6), at(92, 2.4), at(14, 2.4)];
+      shape(g, bl, "#9aa4b4", ol * 0.7); strokeP(g, [at(16, 1.2), at(94, 1.2)], 1.3 * u, "#eef2f8");
       disc(g, H, r.hand, EGG_INK);
       break;
     }

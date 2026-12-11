@@ -11,6 +11,7 @@ import { Mats } from "./mats";
 import { T, box, cyl } from "./geo";
 import { canvas, toTex } from "./tex";
 import type { Practical } from "./interiors";
+import { FightFX, FightState } from "./fightfx";
 
 export type Aura = { x: number; z: number; k: number; col: string; h?: number };
 
@@ -69,7 +70,7 @@ function auraMaterial() {
 
 export class Roof {
   group = new THREE.Group(); roofG = new THREE.Group(); schoolG = new THREE.Group(); practicals: Practical[] = [];
-  nugget: THREE.Mesh; crack: THREE.Mesh; auras: THREE.Mesh[] = [];
+  nugget: THREE.Mesh; crack: THREE.Mesh; auras: THREE.Mesh[] = []; tableG = new THREE.Group(); fight = new FightFX();
   static X = 1200; static SX = 1300;
   private crackMat: THREE.ShaderMaterial;
   constructor(M: Mats) {
@@ -114,12 +115,13 @@ export class Roof {
     // antenna
     B.add("iron", cyl(0.04, 0.05, 5, 6), T(X + 11, 2.5, -15), "#3a3640");
     B.add("iron", box(1.4, 0.04, 0.04), T(X + 11, 4.4, -15), "#3a3640");
-    // the table: a crate with a cloth, ONE plate
-    B.add("table", box(0.75, 0.72, 0.6), T(X, 0.36, -2), "#c8955a", 1);
-    B.add("table", box(0.8, 0.05, 0.65), T(X, 0.74, -2), "#b88550", 1);
-    B.add("cloth", box(0.82, 0.012, 0.3), T(X, 0.772, -2), "#d83a3a");
-    B.add("plainS", cyl(0.17, 0.12, 0.025, 28), T(X, 0.79, -2), "#f6f2ec");
-    B.add("plainS", cyl(0.12, 0.12, 0.012, 28), T(X, 0.803, -2), "#ffffff");
+    // the table: a crate with a cloth, ONE plate (own group so the fight short can hide it)
+    const TB = new Buckets();
+    TB.add("table", box(0.75, 0.72, 0.6), T(X, 0.36, -2), "#c8955a", 1);
+    TB.add("table", box(0.8, 0.05, 0.65), T(X, 0.74, -2), "#b88550", 1);
+    TB.add("cloth", box(0.82, 0.012, 0.3), T(X, 0.772, -2), "#d83a3a");
+    TB.add("plainS", cyl(0.17, 0.12, 0.025, 28), T(X, 0.79, -2), "#f6f2ec");
+    TB.add("plainS", cyl(0.12, 0.12, 0.012, 28), T(X, 0.803, -2), "#ffffff");
     // ---- the city below: blocks in a ring, tops from -40 to +18 m, lit windows
     const city = new Buckets();
     for (let i = 0; i < 170; i++) {
@@ -136,12 +138,13 @@ export class Roof {
     const cityMat = new THREE.MeshStandardMaterial({ map: wt.m, emissiveMap: wt.e, emissive: new THREE.Color("#ffc880"), emissiveIntensity: 1.4, vertexColors: true, roughness: 0.8 });
     city.build({ ...(M as unknown as Record<string, THREE.Material>), city: cityMat }, this.roofG, false);
     B.build(M as unknown as Record<string, THREE.Material>, this.roofG);
+    TB.build(M as unknown as Record<string, THREE.Material>, this.tableG); this.roofG.add(this.tableG, this.fight.group);
     // ---- the nugget (a lumpy golden blob)
     const ng = new THREE.IcosahedronGeometry(0.06, 3), pa = ng.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < pa.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(pa, i), k = 1 + 0.12 * Math.sin(v.x * 140) * Math.sin(v.z * 120 + 1) + 0.08 * Math.sin(v.y * 200 + v.x * 90); v.multiplyScalar(k); v.y *= 0.55; v.x *= 1.25; pa.setXYZ(i, v.x, v.y, v.z); }
     ng.computeVertexNormals();
     this.nugget = new THREE.Mesh(ng, new THREE.MeshStandardMaterial({ color: "#e0962e", roughness: 0.55, emissive: new THREE.Color("#5a2a00"), emissiveIntensity: 0.25 }));
-    this.nugget.position.set(X, 0.84, -2); this.nugget.castShadow = true; this.roofG.add(this.nugget);
+    this.nugget.position.set(X, 0.84, -2); this.nugget.castShadow = true; this.tableG.add(this.nugget);
     // ---- ground cracks
     this.crackMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2,
       uniforms: { uMap: { value: crackTex() }, uK: { value: 0 } },
@@ -150,7 +153,7 @@ export class Roof {
         void main(){ vec4 t = texture2D(uMap, vUv); float a = t.a * step(t.r, uK * 1.05); if (a < 0.05) discard;
           float glow = smoothstep(0.25, 0.0, uK - t.r); gl_FragColor = vec4(mix(vec3(0.09, 0.05, 0.07), vec3(1.2, 0.5, 0.15), glow * 0.0 + 0.0), a); }` });
     this.crack = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4), this.crackMat); this.crack.rotation.x = -Math.PI / 2; this.crack.position.set(X - 1.6, 0.012, -2); this.roofG.add(this.crack);
-    for (let i = 0; i < 2; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 2.9), auraMaterial()); m.renderOrder = 5; m.visible = false; this.group.add(m); this.auras.push(m); }
+    for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 2.9), auraMaterial()); m.renderOrder = 5; m.visible = false; this.group.add(m); this.auras.push(m); }
     this.buildSchool(M);
   }
   private buildSchool(M: Mats) {
@@ -181,7 +184,8 @@ export class Roof {
     for (let i = 0; i < 2; i++) { const p = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 1.36), M.winGlow); p.position.set(X + 1.2 + i * 1.8, 1.9, -D + 2.27); this.schoolG.add(p); }
     this.practicals.push({ p: new THREE.Vector3(X, 3.0, -2.5), color: "#fff4e0", i: 10, dist: 12 }, { p: new THREE.Vector3(X + 2, 2.2, -5.5), color: "#fff0d0", i: 8, dist: 10 });
   }
-  update(t: number, cam: THREE.PerspectiveCamera, s: { nugget?: number; crack?: number; crackX?: number; crackZ?: number; auras?: Aura[] }, school: boolean) {
+  update(t: number, cam: THREE.PerspectiveCamera, s: { nugget?: number; crack?: number; crackX?: number; crackZ?: number; auras?: Aura[]; table?: number } & FightState, school: boolean, f = 0) {
+    this.tableG.visible = (s.table ?? 1) > 0.5; if (!school) this.fight.update(f, cam, s);
     this.roofG.visible = !school; this.schoolG.visible = school;
     const n = s.nugget ?? 1; this.nugget.visible = n > 0.5 && !school; this.nugget.rotation.y = 0.4;
     this.crackMat.uniforms.uK.value = s.crack ?? 0; this.crack.visible = (s.crack ?? 0) > 0.001 && !school;

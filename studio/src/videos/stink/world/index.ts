@@ -19,6 +19,7 @@ import { Tunnel } from "./tunnel";
 import { ANCHORS } from "./layout";
 import { PalaceFire, Cellar } from "./fire";
 import { Roof, Aura } from "./roof";
+import type { FightState } from "./fightfx";
 
 export { preloadStinkWorld, PRESETS, ANCHORS };
 export type { StinkKit, StinkLight };
@@ -43,7 +44,8 @@ export type StinkState = {
   nugget?: number;    // roof: 1 = the nugget is on the plate
   crack?: number; crackX?: number; crackZ?: number; // roof: ground cracks 0..1
   auras?: Aura[];     // roof: anime aura flames
-};
+  table?: number;     // roof: 0 hides the nugget table
+} & FightState;
 export type Set = "river" | "street" | "corridor" | "chamber" | "study" | "desk" | "tunnel" | "cellar" | "roof" | "school";
 /** which set a camera position is in (by x band / height) */
 export const setOf = (p: THREE.Vector3): Set => p.x > 1250 ? "school" : p.x > 1150 ? "roof" : p.x > 1050 ? "cellar" : p.x > 950 ? "tunnel" : p.x > 750 ? "desk" : p.x > 650 ? "study" : p.x > 550 ? "chamber" : p.x > 450 ? "corridor" : p.x < -125 && p.z < -36 ? "street" : "river";
@@ -116,7 +118,7 @@ export class StinkWorld {
       this.river.update(t, { stink, clean, boat: s.boat ?? 0, sludge: clean ? 0 : (s.sludge ?? 1) }, cam, kd, new THREE.Color(P.skyHor).lerp(new THREE.Color(P.skyMid), clean ? 0.75 : 0.35), new THREE.Color(P.keyCol));
       this.palace.update(t); this.palace.setEra(!!s.old, s.rise ?? 0); this.fire.update(t, cam, s.fire ?? 0); this.banks.update(t, clean, cam, s.smoke ?? 0.8); this.street.update(t, s.privyDoor ?? 0);
     } else if (set === "tunnel") this.tunnel.update(t);
-    else if (nug) this.roof.update(t, cam, s, set === "school");
+    else if (nug) this.roof.update(t, cam, s, set === "school", f);
     else if (set === "cellar") this.cellar.update(t, cam, s.furnace ?? 0.5, s.sticks ?? 1);
     else this.inter.update(t, { gavel: s.gavel ?? 0, murk: s.murk ?? 0.4, calendar: s.calendar ?? 0, door: s.door ?? 0, steam: s.steam ?? 1 }, cam, P.shaft);
     // ---- point lights: nearest practicals to the camera
