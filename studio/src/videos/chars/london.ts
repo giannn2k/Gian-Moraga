@@ -62,6 +62,9 @@ export const LONDON_EGG: Record<string, EggSpec> = {
   kid: { id: "kid", seed: 860, scale: 0.76, headK: 1.12, hat: { kind: "cap", col: "#c2483a" }, hair: { kind: "fringe", col: "#8a5a34" }, face: { freckles: true },
     body: { col: "#e0a640", w: 0.74, h: 0.9, legs: 1.0, patch: "#8a6a4a", lower: "#5a4a3e", lowerK: 0.24, buttons: "#5a3a2a", tie: { kind: "kerchief", col: "#2f5f9a" } }, prop: "newspaper" },
   germ: { id: "germ", seed: 870, kind: "germ", body: { col: "#8fd14f" }, germ: { col: "#93cf4f", spot: "#6cab3c" } },
+  // Metropolitan Police constable, 1834 ("peeler"): tall top hat, blue swallow-tail coat, truncheon
+  peeler: { id: "peeler", seed: 890, hat: { kind: "tophat", col: "#1e2230", band: "#1e2230", h: 1.1 }, hair: { kind: "side", col: "#3a2a24" }, face: { chops: "#3a2a24", brow: "#2a1e1a" },
+    body: { col: "#22305a", w: 0.8, shirt: WHITE, lapels: false, buttons: "#d6d8de", tails: true, lower: "#1e2232", lowerK: 0.12, tie: { kind: "cravat", col: "#1e1a22" } }, prop: "cane" },
   clerk: { id: "clerk", seed: 880, hair: { kind: "parted", col: "#5a4030" }, face: { specs: true, moustache: { kind: "pencil", col: "#5a4030" } },
     body: { col: "#eeeae0", sleeves: "#eeeae0", waistcoat: "#6a6a7c", buttons: "#d6d8de", tie: { kind: "bow", col: "#b03040" }, lower: "#3a3844", w: 0.72 }, prop: "stamp" },
 };

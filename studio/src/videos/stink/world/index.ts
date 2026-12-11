@@ -17,6 +17,7 @@ import { Street } from "./street";
 import { Interiors, Practical } from "./interiors";
 import { Tunnel } from "./tunnel";
 import { ANCHORS } from "./layout";
+import { PalaceFire, Cellar } from "./fire";
 
 export { preloadStinkWorld, PRESETS, ANCHORS };
 export type { StinkKit, StinkLight };
@@ -33,10 +34,15 @@ export type StinkState = {
   murk?: number;      // 0..1 cloudiness of the water in the glass (default .4)
   steam?: number;     // 0..1 steam over the bleach tub (default 1)
   smoke?: number;     // 0..1 chimney smoke (default .8)
+  fire?: number;      // 0..1 the palace burning (spreads from the Lords end, +x)
+  old?: boolean;      // 1834 palace: no clock tower / Victoria Tower / spire (rise slides them up)
+  rise?: number;      // 0..1 the new towers rising (with old)
+  furnace?: number;   // 0..1 cellar furnace glow
+  sticks?: number;    // 0..1 tally sticks left in the cellar
 };
-export type Set = "river" | "street" | "corridor" | "chamber" | "study" | "desk" | "tunnel";
+export type Set = "river" | "street" | "corridor" | "chamber" | "study" | "desk" | "tunnel" | "cellar";
 /** which set a camera position is in (by x band / height) */
-export const setOf = (p: THREE.Vector3): Set => p.x > 950 ? "tunnel" : p.x > 750 ? "desk" : p.x > 650 ? "study" : p.x > 550 ? "chamber" : p.x > 450 ? "corridor" : p.x < -125 && p.z < -36 ? "street" : "river";
+export const setOf = (p: THREE.Vector3): Set => p.x > 1050 ? "cellar" : p.x > 950 ? "tunnel" : p.x > 750 ? "desk" : p.x > 650 ? "study" : p.x > 550 ? "chamber" : p.x > 450 ? "corridor" : p.x < -125 && p.z < -36 ? "street" : "river";
 
 export class StinkWorld {
   root = new THREE.Group();
@@ -50,7 +56,7 @@ export class StinkWorld {
   private scene: THREE.Scene; private env: Record<string, THREE.Texture> = {};
   private sun: THREE.DirectionalLight; private hemi: THREE.HemisphereLight; private points: THREE.PointLight[] = [];
   private sky = skyDome(); private M: Mats;
-  private river: River; private palace: Palace; private banks: Banks; private street: Street; private inter: Interiors; private tunnel: Tunnel;
+  private river: River; private palace: Palace; private banks: Banks; private street: Street; private inter: Interiors; private tunnel: Tunnel; private fire = new PalaceFire(); private cellar: Cellar;
   constructor(kit: StinkKit, gl: THREE.WebGLRenderer, scene: THREE.Scene) {
     this.scene = scene;
     const pm = new THREE.PMREMGenerator(gl);
@@ -64,7 +70,8 @@ export class StinkWorld {
     for (let i = 0; i < 8; i++) { const p = new THREE.PointLight("#ffc890", 0, 10, 2); p.visible = false; this.points.push(p); this.root.add(p); }
     this.root.add(this.sun, this.sun.target, this.hemi, this.sky.mesh);
     this.river = new River(kit); this.palace = new Palace(this.M); this.banks = new Banks(kit, this.M); this.street = new Street(kit, this.M);
-    this.inter = new Interiors(kit, this.M); this.tunnel = new Tunnel(kit, this.M);
+    this.inter = new Interiors(kit, this.M); this.tunnel = new Tunnel(kit, this.M); this.cellar = new Cellar(this.M);
+    this.root.add(this.fire.group, this.cellar.group);
     this.root.add(this.river.group, this.palace.group, this.banks.group, this.street.group, this.inter.group, this.tunnel.group);
     this.calendar = this.inter.calendar;
   }
@@ -97,16 +104,18 @@ export class StinkWorld {
     const stink = clean ? 0 : (s.stink ?? 0.7);
     const outside = !inside;
     this.river.group.visible = this.palace.group.visible = this.banks.group.visible = this.street.group.visible = outside;
-    this.inter.group.visible = inside && set !== "tunnel"; this.tunnel.group.visible = set === "tunnel";
+    this.inter.group.visible = inside && set !== "tunnel" && set !== "cellar"; this.tunnel.group.visible = set === "tunnel"; this.cellar.group.visible = set === "cellar";
+    this.fire.group.visible = outside;
     if (outside) {
       this.river.update(t, { stink, clean, boat: s.boat ?? 0, sludge: clean ? 0 : (s.sludge ?? 1) }, cam, kd, new THREE.Color(P.skyHor).lerp(new THREE.Color(P.skyMid), clean ? 0.75 : 0.35), new THREE.Color(P.keyCol));
-      this.palace.update(t); this.banks.update(t, clean, cam, s.smoke ?? 0.8); this.street.update(t, s.privyDoor ?? 0);
+      this.palace.update(t); this.palace.setEra(!!s.old, s.rise ?? 0); this.fire.update(t, cam, s.fire ?? 0); this.banks.update(t, clean, cam, s.smoke ?? 0.8); this.street.update(t, s.privyDoor ?? 0);
     } else if (set === "tunnel") this.tunnel.update(t);
+    else if (set === "cellar") this.cellar.update(t, cam, s.furnace ?? 0.5, s.sticks ?? 1);
     else this.inter.update(t, { gavel: s.gavel ?? 0, murk: s.murk ?? 0.4, calendar: s.calendar ?? 0, door: s.door ?? 0, steam: s.steam ?? 1 }, cam, P.shaft);
     // ---- point lights: nearest practicals to the camera
     for (const p of this.points) p.visible = false;
     if (P.pointLights > 0) {
-      let cand: Practical[] = set === "tunnel" ? this.tunnel.practicals : inside ? this.inter.practicals
+      let cand: Practical[] = set === "cellar" ? this.cellar.practicals : outside && (s.fire ?? 0) > 0.05 ? this.fire.lights.map((p, i) => ({ p, color: "#ff8a40", i: 60 * (s.fire ?? 0) * (1 + 0.15 * Math.sin(t * 9 + i)), dist: 120 })) : set === "tunnel" ? this.tunnel.practicals : inside ? this.inter.practicals
         : [...this.street.practicals, ...this.banks.practicals].map((p) => ({ p, color: "#ffb870", i: 6 * P.practical, dist: 12 }));
       cand = cand.slice().sort((a, b) => a.p.distanceToSquared(cam.position) - b.p.distanceToSquared(cam.position)).slice(0, Math.min(8, P.pointLights));
       cand.forEach((c, i) => { const Lp = this.points[i]; Lp.visible = true; Lp.position.copy(c.p); Lp.color.set(c.color); Lp.intensity = c.i * P.practical; Lp.distance = c.dist; Lp.decay = 1.5; });

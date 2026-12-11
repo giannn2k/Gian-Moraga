@@ -64,9 +64,12 @@ function turret(B: Buckets, x: number, y0: number, z: number, h: number, r: numb
 
 export class Palace {
   group = new THREE.Group();
+  /** post-1834 parts: clock tower (rises with setNew) and Victoria Tower + central spire */
+  clockG = new THREE.Group(); newG = new THREE.Group();
   flag: THREE.Mesh;
   constructor(M: Mats) {
     const cells = new Map<number, Buckets>(), cell = (x: number) => { const k = Math.floor(x / 45); if (!cells.has(k)) cells.set(k, new Buckets()); return cells.get(k)!; };
+    const NB = new Buckets(), CB = new Buckets();
     const y0 = BANK_Y, H = PALACE.h, zf = PALACE.z;
     const ST: Storey[] = [[1.8, 3.0, 1.6], [6.6, 4.6, 2.0], [12.6, 3.4, 1.7]];
     // ---- river front in segments between the pavilions
@@ -102,7 +105,7 @@ export class Palace {
     }
     // ---- central lantern tower + spire
     {
-      const Bk = cell(-30), cx = -30, cz = -64, b = y0 + H;
+      const Bk = NB, cx = -30, cz = -64, b = y0 + H;
       Bk.add("tracery", cyl(4.6, 5, 20, 8), T(cx, b + 10, cz), STONE, 2);
       for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2 + Math.PI / 8; windowAt(Bk, T(cx + Math.sin(a) * 4.45, b + 6, cz + Math.cos(a) * 4.45, 0, a), 0, 0, 8, 1.8); }
       Bk.add("stone2", cyl(5.3, 5.3, 0.8, 8), T(cx, b + 20.4, cz), TRIM, 2);
@@ -112,7 +115,7 @@ export class Palace {
     }
     // ---- Victoria Tower
     {
-      const V = VICTORIA, Bk = cell(V.x), top = y0 + 86, w = V.w;
+      const V = VICTORIA, Bk = NB, top = y0 + 86, w = V.w;
       Bk.add("tracery", box(w, 86, w), T(V.x, y0 + 43, V.z), STONE, 2);
       for (const [ry, dx, dz] of [[0, 0, 1], [Math.PI / 2, 1, 0], [Math.PI, 0, -1], [-Math.PI / 2, -1, 0]] as const) {
         const Mf = T(V.x + dx * w / 2, y0, V.z + dz * w / 2, 0, ry);
@@ -128,7 +131,7 @@ export class Palace {
     }
     // ---- clock tower (+ link wing to the palace)
     {
-      const C = CLOCK, Bk = cell(C.x), w = C.w, sh = 58;
+      const C = CLOCK, Bk = CB, w = C.w, sh = 58;
       Bk.add("stone", box(C.x - C.w / 2 - PALACE.x1, 13, 12), T((PALACE.x1 + C.x - C.w / 2) / 2, y0 + 6.5, zf - 6), STONE_D, 3);
       Bk.add("tracery", box(w, sh - y0, w), T(C.x, (sh + y0) / 2, C.z), STONE, 2);
       for (const sx of [-1, 1]) for (const sz of [-1, 1]) Bk.add("stone2", box(0.9, sh - y0 + 1, 0.9), T(C.x + sx * w / 2, (sh + y0) / 2, C.z + sz * w / 2), TRIM, 2);
@@ -195,15 +198,22 @@ export class Palace {
       Bk.add("stone2", box(Bd.w, 6, 22), T(Bd.x, Bd.y - 3.2, Bd.z1 + 10), "#dcc6a4", 2.5);
     }
     for (const Bk of cells.values()) Bk.build(M, this.group);
+    NB.build(M, this.newG); CB.build(M, this.clockG); this.group.add(this.newG, this.clockG);
     // clock faces (4) as separate textured quads
     const cf = new THREE.MeshStandardMaterial({ map: clockFace(), roughness: 0.4, emissive: new THREE.Color("#30281c"), emissiveMap: null });
     for (const [ry, dx, dz] of [[0, 0, 1], [Math.PI / 2, 1, 0], [Math.PI, 0, -1], [-Math.PI / 2, -1, 0]] as const) {
-      const m = new THREE.Mesh(new THREE.CircleGeometry(3.5, 40), cf); m.position.set(CLOCK.x + dx * (CLOCK.w / 2 + 0.95), 65, CLOCK.z + dz * (CLOCK.w / 2 + 0.95)); m.rotation.y = ry; m.receiveShadow = true; this.group.add(m);
+      const m = new THREE.Mesh(new THREE.CircleGeometry(3.5, 40), cf); m.position.set(CLOCK.x + dx * (CLOCK.w / 2 + 0.95), 65, CLOCK.z + dz * (CLOCK.w / 2 + 0.95)); m.rotation.y = ry; m.receiveShadow = true; this.clockG.add(m);
     }
     // flag on the Victoria Tower
     this.flag = new THREE.Mesh(new THREE.PlaneGeometry(9, 4.5, 12, 4), new THREE.MeshStandardMaterial({ map: flagTex(), side: THREE.DoubleSide, roughness: 0.8 }));
-    this.flag.position.set(VICTORIA.x + 4.6, BANK_Y + 86 + 18.5, VICTORIA.z); this.group.add(this.flag);
+    this.flag.position.set(VICTORIA.x + 4.6, BANK_Y + 86 + 18.5, VICTORIA.z); this.newG.add(this.flag);
     this.group.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  }
+  /** old = 1834 palace (no Victoria Tower / spire / clock tower); rise 0..1 slides the clock tower up out of the ground */
+  setEra(old: boolean, rise = 1) {
+    const k = Math.min(1, Math.max(0, old ? rise : 1));
+    this.newG.visible = this.clockG.visible = k > 0.001;
+    this.clockG.position.y = -102 * (1 - k); this.newG.position.y = -104 * (1 - Math.min(1, k * 1.15));
   }
   update(t: number) {
     const p = (this.flag.geometry as THREE.BufferGeometry).attributes.position as THREE.BufferAttribute;

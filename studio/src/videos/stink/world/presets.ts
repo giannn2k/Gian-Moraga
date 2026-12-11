@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import { GradeParams } from "../../lighthouse/grade";
 
-export type StinkLight = "day" | "interior" | "tunnel" | "clean";
+export type StinkLight = "day" | "interior" | "tunnel" | "clean" | "night" | "cellar";
 export type Preset = {
   skyTop: string; skyMid: string; skyHor: string; sunGlow: string; cloudLit: string; cloudShade: string; cloudCover: number; sunDisc: number;
   keyAz: number; keyEl: number; keyCol: string; keyI: number;
@@ -51,6 +51,23 @@ export const PRESETS: Record<StinkLight, Preset> = {
     hdri: "soft", envI: 0.35, fog: "#6a4c6a", fogNear: 14, fogFar: 120,
     practical: 1, pointLights: 8, shaft: 0.6,
     grade: GRADE_STINK_TUN, bloom: { intensity: 0.9, threshold: 0.82 }, exposure: 1.0, charTint: [1.05, 0.96, 0.9],
+  },
+  // 16 Oct 1834, evening: the palace on fire. Key = fire light from the palace side (north, -z), low and orange;
+  // cobalt-violet night sky with an orange horizon glow; violet fill so shadows stay plum, not black.
+  night: {
+    skyTop: "#121640", skyMid: "#2c2764", skyHor: "#c8683c", sunGlow: "#ff9450", cloudLit: "#e08a5a", cloudShade: "#3a2c54", cloudCover: 0.35, sunDisc: 0,
+    keyAz: 180, keyEl: 24, keyCol: "#ff9a52", keyI: 2.6, hemiSky: "#4a4a9a", hemiGround: "#3a1a26", hemiI: 0.85,
+    hdri: "soft", envI: 0.18, fog: "#3a2a4a", fogNear: 120, fogFar: 900,
+    practical: 1.4, pointLights: 6, shaft: 0,
+    grade: GRADE_STINK_TUN, bloom: { intensity: 1.0, threshold: 0.8 }, exposure: 1.05, charTint: [1.08, 0.9, 0.82],
+  },
+  // the cellar under the House of Lords: furnace glow + one oil lamp, violet ambient
+  cellar: {
+    skyTop: "#3268c4", skyMid: "#4f80d1", skyHor: "#a6b2dc", sunGlow: "#fff0d8", cloudLit: "#fffaf2", cloudShade: "#a9a8d2", cloudCover: 0.4, sunDisc: 0,
+    keyAz: 10, keyEl: 30, keyCol: "#ff9a52", keyI: 1.2, hemiSky: "#8a80d0", hemiGround: "#5a3040", hemiI: 1.4,
+    hdri: "soft", envI: 0.3, fog: "#4a3048", fogNear: 10, fogFar: 60,
+    practical: 1, pointLights: 4, shaft: 0,
+    grade: GRADE_STINK_TUN, bloom: { intensity: 1.0, threshold: 0.8 }, exposure: 1.05, charTint: [1.08, 0.94, 0.86],
   },
 };
 

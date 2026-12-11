@@ -19,7 +19,7 @@ const MODE_ALIAS: Record<string, EggMode> = { holdnose: "hold-nose", nose: "hold
 const EXPRS = new Set<EggExpr>(["neutral", "happy", "smug", "gag", "disgust", "shocked", "panic", "angry", "wink", "proud", "shrug", "worried", "sad", "laugh", "determined", "talk", "bored"]);
 const EXPR_ALIAS: Record<string, EggExpr> = { smile: "happy", grin: "happy", relief: "happy", shock: "shocked", scared: "panic", fear: "panic", stern: "angry", shout: "angry",
   sour: "disgust", grim: "determined", awe: "shocked", tired: "bored", pained: "worried", grief: "sad", strain: "gag", hold: "gag", sick: "gag" };
-const PROPS = new Set<EggProp>(["hanky", "paddle", "gavel", "plans", "shovel", "parasol", "newspaper", "stamp", "tophat", "curtain", "bag", "wheelbarrow", "cane", "bucket", "none"]);
+const PROPS = new Set<EggProp>(["hanky", "paddle", "gavel", "plans", "shovel", "parasol", "newspaper", "stamp", "tophat", "curtain", "bag", "wheelbarrow", "cane", "bucket", "tally", "none"]);
 const PROP_ALIAS: Record<string, EggProp> = { handkerchief: "hanky", hankie: "hanky", hat: "tophat", blueprint: "plans", paper: "newspaper", barrow: "wheelbarrow", sheet: "curtain", cloth: "curtain" };
 const deg = (r?: number) => Math.round(((r ?? 0) * 180) / Math.PI);
 

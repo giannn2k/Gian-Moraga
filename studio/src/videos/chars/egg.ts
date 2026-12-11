@@ -64,7 +64,7 @@ export type EggMode = "stand" | "walk" | "run" | "point" | "wring" | "hold-nose"
 export type EggExpr = "neutral" | "happy" | "smug" | "gag" | "disgust" | "shocked" | "panic" | "angry" | "wink" | "proud" | "shrug"
   | "worried" | "sad" | "laugh" | "determined" | "talk" | "bored";
 export type EggProp = "hanky" | "paddle" | "gavel" | "plans" | "shovel" | "parasol" | "newspaper" | "stamp" | "tophat" | "curtain" | "bag"
-  | "wheelbarrow" | "cane" | "bucket" | "none";
+  | "wheelbarrow" | "cane" | "bucket" | "tally" | "none";
 export type EggMouthOv = "closed" | "mid" | "open" | "wide" | "oo";
 export type EggPose = {
   mode?: EggMode; phase?: number; expr?: EggExpr;
@@ -1014,6 +1014,15 @@ const drawProp = (g: G, r: Rig, s: EggSpec, o: EggPose, kind: EggProp | null, ba
       g.globalAlpha = 0.7; strokeP(g, [[c[0] - 12 * u, c[1] + 3 * u], [c[0] - 10 * u, c[1] + 11 * u]], 1.6 * u, "#8a7a86"); g.globalAlpha = 1;
       break;
     }
+    case "tally": { // a notched hazel tally stick held up, tilted
+      if (back) return;
+      const a: P2 = [H[0] - 44 * u, H[1] + 22 * u], b: P2 = [H[0] + 56 * u, H[1] - 34 * u];
+      pole(a, b, 11 * u, "#c8955a");
+      strokeP(g, [L2(a, b, 0.06), L2(b, a, 0.06)], 2 * u, "#e8bc80");
+      for (const k of [0.22, 0.3, 0.38, 0.55, 0.63, 0.78]) { const m = L2(a, b, k); strokeP(g, [[m[0] - 3.5 * u, m[1] - 6.5 * u], [m[0] + 3.5 * u, m[1] + 6.5 * u]], 2.6 * u, "#5a3420"); }
+      disc(g, H, r.hand, EGG_INK);
+      break;
+    }
     case "cane": if (back) return; pole(H, [H[0] + 0.06 * r.W, 975 - 2 * u], 3 * u, "#6a4430"); disc(g, H, r.hand * 1.05, "#e0b060"); break;
     case "bucket": {
       if (back) return;
@@ -1203,7 +1212,7 @@ export function drawEgg(p: Pen | CanvasRenderingContext2D, s: EggSpec, o: EggPos
   if (!r.behind[1]) armI(1);
   drawProp(g, r, s, o, r.prop, false);
   // re-ink the gripping hands over long props
-  if (r.prop && ["paddle", "shovel", "parasol", "cane", "plans", "gavel"].includes(r.prop)) { disc(g, r.hd[1], r.hand, EGG_INK); if (r.prop === "shovel" || r.prop === "paddle") disc(g, r.hd[0], r.hand, EGG_INK); }
+  if (r.prop && ["paddle", "shovel", "parasol", "cane", "plans", "gavel", "tally"].includes(r.prop)) { disc(g, r.hd[1], r.hand, EGG_INK); if (r.prop === "shovel" || r.prop === "paddle") disc(g, r.hd[0], r.hand, EGG_INK); }
   if (r.prop === "curtain" || r.prop === "wheelbarrow") { disc(g, r.hd[0], r.hand, EGG_INK); disc(g, r.hd[1], r.hand, EGG_INK); }
   g.restore();
 }

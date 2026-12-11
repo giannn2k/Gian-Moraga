@@ -60,6 +60,9 @@ export const ANCHORS = {
   glass: V(800.3, 0.8, -0.12),        // base of the water glass on the desk (tumbler r 0.064, 0.21 tall)
   calendar: V(800, 1.75, -1.45),      // centre of the wall calendar (faces +z)
   tunnelMouth: V(1000, 0, 0),         // floor at the shaft / construction end of the sewer (tunnel runs toward -z)
-  tunnelDeep: V(1000, 0, -46),        // floor in the finished section
+  tunnelDeep: V(1000, 0, -46),
+  cellarMid: V(1100, 0, -5),          // cellar under the Lords (fire.ts Cellar): floor centre
+  cellarFurnace: V(1097.8, 0, -11.6), // floor in front of the left furnace mouth (mouth centre y .75, faces +z)
+  cellarPile: V(1097.4, 0, -6.5),     // big tally-stick pile        // floor in the finished section
 };
 export type AnchorName = keyof typeof ANCHORS;

@@ -6,12 +6,14 @@ import { Molasses, MOLASSES_FRAMES } from "./videos/molasses/Molasses";
 import { StinkWorldTest } from "./sandboxes/stinkworld/StinkWorldTest";
 import { StinkChars, STINKCHARS_FRAMES } from "./sandboxes/stinkchars";
 import { Stink, STINK_FRAMES } from "./videos/stink/Stink";
+import { Sticks, STICKS_FRAMES } from "./videos/sticks/Sticks";
 
 export const Root: React.FC = () => (<>
   <Composition id="LighthouseShort" component={LighthouseShort} durationInFrames={LIGHTHOUSE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="LookTest" component={LookTest} durationInFrames={60} fps={30} width={1080} height={1920} />
   <Composition id="Molasses" component={Molasses} durationInFrames={MOLASSES_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="MolDraft" component={Molasses} durationInFrames={Math.ceil(MOLASSES_FRAMES / 2)} fps={15} width={1080} height={1920} defaultProps={{}} />
+  <Composition id="Sticks" component={Sticks} durationInFrames={STICKS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Stink" component={Stink} durationInFrames={STINK_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="StinkDraft" component={Stink} durationInFrames={Math.ceil(STINK_FRAMES / 2)} fps={15} width={1080} height={1920} defaultProps={{}} />
   <Composition id="StinkChars" component={StinkChars} durationInFrames={STINKCHARS_FRAMES} fps={30} width={1920} height={1080} />
