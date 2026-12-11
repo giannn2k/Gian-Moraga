@@ -1,0 +1,471 @@
+{
+ "stats": {
+  "I": -16.00000916441102,
+  "TP": -1.3398062917317712,
+  "LRA": 1.8745735711787823,
+  "Mmax": -11.70050767743743,
+  "Smax": -14.581525188038217,
+  "G": 2.0197190609165894,
+  "grmax": -0.0,
+  "gr01": 0.0,
+  "voice": -16.09919979058447,
+  "music": -37.01482335090532,
+  "sfx": -32.344261303822194,
+  "dur": 52.53333333333333,
+  "samples": 2521600,
+  "edge": [
+   0.0015400381762031817,
+   0.0
+  ],
+  "music_rel": -20.915623560320846,
+  "music_hp_below80": -47.715555756363365,
+  "hf6_in": 0.005405281482190329,
+  "hf6_out": 0.005405281482190329,
+  "hf10_in": 0.0,
+  "hf10_out": 0.0,
+  "comp_gr_med": 0.0,
+  "comp_gr_max": 0.0,
+  "deess_max": 0.0,
+  "declicked": []
+ },
+ "sfx": [
+  {
+   "frame": 0,
+   "t": 0.0,
+   "event": "bleach tub sloshing (corridor)",
+   "note": "sloshes, bubbles, drips; cut by the whip f122"
+  },
+  {
+   "frame": 0,
+   "t": 0.0,
+   "event": "steam hiss",
+   "note": "soft constant hiss off the hot tub"
+  },
+  {
+   "frame": 8,
+   "t": 0.267,
+   "event": "curtain wringing #1",
+   "note": "fabric squelch + trickle into the tub + drips"
+  },
+  {
+   "frame": 44,
+   "t": 1.467,
+   "event": "curtain wringing #2",
+   "note": "fabric squelch + trickle into the tub + drips"
+  },
+  {
+   "frame": 80,
+   "t": 2.667,
+   "event": "curtain wringing #3",
+   "note": "fabric squelch + trickle into the tub + drips"
+  },
+  {
+   "frame": 122,
+   "t": 4.067,
+   "event": "WHIP whoosh f122",
+   "note": "0.32-0.36 s swish, peak on the frame"
+  },
+  {
+   "frame": 122,
+   "t": 4.067,
+   "event": "breeze over London (aerial + street)",
+   "note": "light; under the fly-in and the street"
+  },
+  {
+   "frame": 198,
+   "t": 6.6,
+   "event": "privy door creak + latch",
+   "note": "door snaps open (snap 198-206)"
+  },
+  {
+   "frame": 199,
+   "t": 6.633,
+   "event": "toilet FLUSH",
+   "note": "chain clank, rushing gush 205-215, gurgles into the dive"
+  },
+  {
+   "frame": 240,
+   "t": 8.0,
+   "event": "pipe dive gurgle-whoosh f240-288",
+   "note": "long gurgling tube whoosh + sludge glops along the drain"
+  },
+  {
+   "frame": 280,
+   "t": 9.333,
+   "event": "outfall splash",
+   "note": "out of the outfall"
+  },
+  {
+   "frame": 284,
+   "t": 9.467,
+   "event": "river lapping",
+   "note": "under the boatman and the stinking river"
+  },
+  {
+   "frame": 297,
+   "t": 9.9,
+   "event": "boat timber creaks",
+   "note": "every ~2 s while the boatman cooks"
+  },
+  {
+   "frame": 360,
+   "t": 12.0,
+   "event": "river cooking: bubbling sludge, growing from f360",
+   "note": "thick glops + bubbles, peak on 'Poop soup' f409, then simmering under the wide shots"
+  },
+  {
+   "frame": 398,
+   "t": 13.267,
+   "event": "big wet BLORP pop",
+   "note": "pop lands on the frame"
+  },
+  {
+   "frame": 409,
+   "t": 13.633,
+   "event": "big wet BLORP pop",
+   "note": "pop lands on the frame; kick on 'Poop'"
+  },
+  {
+   "frame": 412,
+   "t": 13.733,
+   "event": "boatman retch + gulp",
+   "note": "synthesized 'hurk' + gulp (no words)"
+  },
+  {
+   "frame": 419,
+   "t": 13.967,
+   "event": "big wet BLORP pop",
+   "note": "pop lands on the frame"
+  },
+  {
+   "frame": 428,
+   "t": 14.267,
+   "event": "big wet BLORP pop",
+   "note": "pop lands on the frame"
+  },
+  {
+   "frame": 434,
+   "t": 14.467,
+   "event": "flies buzzing over the stinking river",
+   "note": "3 flies, wandering pan, faint"
+  },
+  {
+   "frame": 506,
+   "t": 16.867,
+   "event": "WHIP whoosh f506",
+   "note": "0.32-0.36 s swish, peak on the frame"
+  },
+  {
+   "frame": 511,
+   "t": 17.033,
+   "event": "fish splash (out)",
+   "note": "fish leaps out"
+  },
+  {
+   "frame": 516,
+   "t": 17.2,
+   "event": "cartoon boing",
+   "note": "suction thwock + spring wobble at the top of the leap"
+  },
+  {
+   "frame": 524,
+   "t": 17.467,
+   "event": "cheek-puff squeak",
+   "note": "rubbery up-squeak as the cheeks puff"
+  },
+  {
+   "frame": 538,
+   "t": 17.933,
+   "event": "fish splash (back in)",
+   "note": "plop back in"
+  },
+  {
+   "frame": 545,
+   "t": 18.167,
+   "event": "WHIP whoosh f545",
+   "note": "0.32-0.36 s swish, peak on the frame"
+  },
+  {
+   "frame": 614,
+   "t": 20.467,
+   "event": "rush whoosh f614-640",
+   "note": "builds to the window, peaks just before the dissolve"
+  },
+  {
+   "frame": 640,
+   "t": 21.333,
+   "event": "chamber room tone",
+   "note": "quiet stone-hall air"
+  },
+  {
+   "frame": 652,
+   "t": 21.733,
+   "event": "gagging MPs: 7 comic 'hurk' gulps (synthesized)",
+   "note": "f652-672, spread across the benches"
+  },
+  {
+   "frame": 728,
+   "t": 24.267,
+   "event": "hurried footsteps (2 MPs, ~6.5 steps/s)",
+   "note": "panning across with the run to the doors"
+  },
+  {
+   "frame": 738,
+   "t": 24.6,
+   "event": "big door creak",
+   "note": "door snaps open 738-748"
+  },
+  {
+   "frame": 749,
+   "t": 24.967,
+   "event": "door BANG",
+   "note": "door slams into the wall"
+  },
+  {
+   "frame": 848,
+   "t": 28.267,
+   "event": "WHIP whoosh f848",
+   "note": "0.32-0.36 s swish, peak on the frame"
+  },
+  {
+   "frame": 918,
+   "t": 30.6,
+   "event": "panic hit",
+   "note": "low thump + air on the panic kick ('murder')"
+  },
+  {
+   "frame": 936,
+   "t": 31.2,
+   "event": "bickering murmur f936-1010",
+   "note": "two formant 'voices', call-and-response, low-passed 2.6 kHz (no words)"
+  },
+  {
+   "frame": 1012,
+   "t": 33.733,
+   "event": "WHIP whoosh f1012",
+   "note": "0.32-0.36 s swish, peak on the frame"
+  },
+  {
+   "frame": 1020,
+   "t": 34.0,
+   "event": "calendar pages flipping fast",
+   "note": "12 flips f1020-1040, accelerating"
+  },
+  {
+   "frame": 1052,
+   "t": 35.067,
+   "event": "GAVEL BANG",
+   "note": "kick 0.09: gavel crack + desk boom"
+  },
+  {
+   "frame": 1072,
+   "t": 35.733,
+   "event": "WHIP whoosh f1072",
+   "note": "0.32-0.36 s swish, peak on the frame"
+  },
+  {
+   "frame": 1072,
+   "t": 35.733,
+   "event": "tunnel ambience",
+   "note": "low brick-tunnel rumble + water drips"
+  },
+  {
+   "frame": 1080,
+   "t": 36.0,
+   "event": "navvies digging: shovels into gravel + pick strikes",
+   "note": "10 hits, wet tunnel reverb"
+  },
+  {
+   "frame": 1134,
+   "t": 37.8,
+   "event": "tunnel fly-through whoosh",
+   "note": "slow wide whoosh down the tunnel"
+  },
+  {
+   "frame": 1190,
+   "t": 39.667,
+   "event": "birds (sparrows + blackbird)",
+   "note": "clean river and embankment; dips on the twist f1291"
+  },
+  {
+   "frame": 1190,
+   "t": 39.667,
+   "event": "happy breeze + gentle lapping",
+   "note": ""
+  },
+  {
+   "frame": 1291,
+   "t": 43.033,
+   "event": "RECORD SCRATCH stop (twist)",
+   "note": "the music stops on it"
+  },
+  {
+   "frame": 1318,
+   "t": 43.933,
+   "event": "shocked BOING",
+   "note": "kick 0.05: his face drops"
+  },
+  {
+   "frame": 1367,
+   "t": 45.567,
+   "event": "WHIP whoosh f1367",
+   "note": "0.32-0.36 s swish, peak on the frame"
+  },
+  {
+   "frame": 1369,
+   "t": 45.633,
+   "event": "glass ting",
+   "note": "tiny glass ting as we land on the glass"
+  },
+  {
+   "frame": 1374,
+   "t": 45.8,
+   "event": "germ 'hi' squeak",
+   "note": "tonal up-down chirp + wobble (no speech) as the germ waves"
+  },
+  {
+   "frame": 1392,
+   "t": 46.4,
+   "event": "WHIP whoosh f1392",
+   "note": "0.32-0.36 s swish, peak on the frame"
+  },
+  {
+   "frame": 1392,
+   "t": 46.4,
+   "event": "chamber room tone (House)",
+   "note": ""
+  },
+  {
+   "frame": 1436,
+   "t": 47.867,
+   "event": "crowd CHEER f1436-1470",
+   "note": "abstract formant hurrahs + applause, hall"
+  },
+  {
+   "frame": 1494,
+   "t": 49.8,
+   "event": "fly zips past (button)",
+   "note": "one fly buzzes past the hanky"
+  },
+  {
+   "frame": 1512,
+   "t": 50.4,
+   "event": "final comic button",
+   "note": "tiny rubbery 'pfft' squelch on 'stank'"
+  },
+  {
+   "frame": 1526,
+   "t": 50.867,
+   "event": "fly returns (ending beat)",
+   "note": "a fly drifts back in"
+  },
+  {
+   "frame": 1550,
+   "t": 51.667,
+   "event": "callback gag (ending beat)",
+   "note": "synthesized 'hurk' + gulp (no words): the smell gets him again"
+  }
+ ],
+ "music": [
+  {
+   "frame": 0,
+   "t": 0.0,
+   "cue": "intro: tiptoeing pizzicato theme (F major, 120 bpm), strings only"
+  },
+  {
+   "frame": 122,
+   "t": 4.067,
+   "cue": "full bed: tuba oom-pah + pizz melody + woodblock tick-tock"
+  },
+  {
+   "frame": 409,
+   "t": 13.633,
+   "cue": "'Poop soup!' sting: wobbly tuba + bassoon 'bwaah' falling (tritone), soft cymbal"
+  },
+  {
+   "frame": 434,
+   "t": 14.467,
+   "cue": "bassoon doubles the tune an octave down (the stink)"
+  },
+  {
+   "frame": 511,
+   "t": 17.033,
+   "cue": "rest + quick pizz run up for the fish leap; plunk on the splash"
+  },
+  {
+   "frame": 640,
+   "t": 21.333,
+   "cue": "theme continues through the chamber; tuba 'oom-oom-pah' on the gagging"
+  },
+  {
+   "frame": 805,
+   "t": 26.833,
+   "cue": "doctor's smug 'a-HEM': bassoon grace G3 -> scooped D4, pizz tick (no words)"
+  },
+  {
+   "frame": 918,
+   "t": 30.6,
+   "cue": "PANIC sting on 'murder': tremolo string cluster + brass stab (tritone) + timpani"
+  },
+  {
+   "frame": 936,
+   "t": 31.2,
+   "cue": "bickering: D minor call-and-response in double time, staccato bassoon vs high pizz"
+  },
+  {
+   "frame": 1011,
+   "t": 33.7,
+   "cue": "calendar: accelerating pizz scale + snare buzz roll up to the gavel"
+  },
+  {
+   "frame": 1052,
+   "t": 35.067,
+   "cue": "stop-time hit with the gavel: tuba + pizz F chord + timpani, then a beat of rest"
+  },
+  {
+   "frame": 1072,
+   "t": 35.733,
+   "cue": "works: the theme as a bright little march (snare ticks)"
+  },
+  {
+   "frame": 1109,
+   "t": 36.967,
+   "cue": "brass fanfare for 'Bazalgette' (horns C-C-F-A + tuba, cymbal tap)"
+  },
+  {
+   "frame": 1190,
+   "t": 39.667,
+   "cue": "clean river: glockenspiel sparkle doubles the tune"
+  },
+  {
+   "frame": 1290,
+   "t": 43.0,
+   "cue": "music DROPS OUT on the record scratch (twist)"
+  },
+  {
+   "frame": 1304,
+   "t": 43.467,
+   "cue": "tiny twist sting: pizz + bassoon 'dun... DUN' (A -> D)"
+  },
+  {
+   "frame": 1327,
+   "t": 44.233,
+   "cue": "music back: sneaky D minor tiptoe (pizz + bassoon) for 'smells never caused cholera'"
+  },
+  {
+   "frame": 1392,
+   "t": 46.4,
+   "cue": "F major theme returns, full, for 'saved London anyway' + the cheer"
+  },
+  {
+   "frame": 1476,
+   "t": 49.2,
+   "cue": "thins to pizz for 'By accident. Because it...'"
+  },
+  {
+   "frame": 1509,
+   "t": 50.3,
+   "cue": "tiny button on 'stank': 'dun-DUN' (C -> F, tuba + pizz chord + bassoon + woodblock), no outro"
+  }
+ ]
+}

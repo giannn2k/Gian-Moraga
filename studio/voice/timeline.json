@@ -1,0 +1,225 @@
+{
+ "duration": 10.119,
+ "lines": [
+  {
+   "scene": "sea",
+   "text": "Twelve men drowned that winter, because Gull Harbor had no light.",
+   "t0": 0.0,
+   "t1": 3.467,
+   "words": [
+    {
+     "w": "Twelve",
+     "t0": 0.0,
+     "t1": 0.305
+    },
+    {
+     "w": "men",
+     "t0": 0.305,
+     "t1": 0.489
+    },
+    {
+     "w": "drowned",
+     "t0": 0.489,
+     "t1": 0.855
+    },
+    {
+     "w": "that",
+     "t0": 0.855,
+     "t1": 1.038
+    },
+    {
+     "w": "winter,",
+     "t0": 1.038,
+     "t1": 1.405
+    },
+    {
+     "w": "because",
+     "t0": 1.545,
+     "t1": 1.865
+    },
+    {
+     "w": "Gull",
+     "t0": 1.865,
+     "t1": 2.058
+    },
+    {
+     "w": "Harbor",
+     "t0": 2.058,
+     "t1": 2.442
+    },
+    {
+     "w": "had",
+     "t0": 2.442,
+     "t1": 2.634
+    },
+    {
+     "w": "no",
+     "t0": 2.634,
+     "t1": 2.827
+    },
+    {
+     "w": "light.",
+     "t0": 2.827,
+     "t1": 3.147
+    }
+   ],
+   "phrases": [
+    {
+     "text": "Twelve men drowned that winter,",
+     "t0": 0.0,
+     "t1": 1.405
+    },
+    {
+     "text": "because Gull Harbor had no light.",
+     "t0": 1.545,
+     "t1": 3.147
+    }
+   ]
+  },
+  {
+   "scene": "tower",
+   "text": "So on the worst night of the storm, old Ada rowed out alone, climbed the dark tower,",
+   "t0": 3.467,
+   "t1": 8.119,
+   "words": [
+    {
+     "w": "So",
+     "t0": 3.467,
+     "t1": 3.635
+    },
+    {
+     "w": "on",
+     "t0": 3.635,
+     "t1": 3.746
+    },
+    {
+     "w": "the",
+     "t0": 3.746,
+     "t1": 3.858
+    },
+    {
+     "w": "worst",
+     "t0": 3.858,
+     "t1": 4.138
+    },
+    {
+     "w": "night",
+     "t0": 4.138,
+     "t1": 4.361
+    },
+    {
+     "w": "of",
+     "t0": 4.361,
+     "t1": 4.473
+    },
+    {
+     "w": "the",
+     "t0": 4.473,
+     "t1": 4.585
+    },
+    {
+     "w": "storm,",
+     "t0": 4.585,
+     "t1": 4.976
+    },
+    {
+     "w": "old",
+     "t0": 5.116,
+     "t1": 5.402
+    },
+    {
+     "w": "Ada",
+     "t0": 5.402,
+     "t1": 5.687
+    },
+    {
+     "w": "rowed",
+     "t0": 5.687,
+     "t1": 5.972
+    },
+    {
+     "w": "out",
+     "t0": 5.972,
+     "t1": 6.186
+    },
+    {
+     "w": "alone,",
+     "t0": 6.186,
+     "t1": 6.614
+    },
+    {
+     "w": "climbed",
+     "t0": 6.754,
+     "t1": 7.162
+    },
+    {
+     "w": "the",
+     "t0": 7.162,
+     "t1": 7.298
+    },
+    {
+     "w": "dark",
+     "t0": 7.298,
+     "t1": 7.639
+    },
+    {
+     "w": "tower,",
+     "t0": 7.639,
+     "t1": 7.979
+    }
+   ],
+   "phrases": [
+    {
+     "text": "So on the worst night of the storm,",
+     "t0": 3.467,
+     "t1": 4.976
+    },
+    {
+     "text": "old Ada rowed out alone,",
+     "t0": 5.116,
+     "t1": 6.614
+    },
+    {
+     "text": "climbed the dark tower,",
+     "t0": 6.754,
+     "t1": 7.979
+    }
+   ]
+  },
+  {
+   "scene": "lamp",
+   "text": "and struck one match.",
+   "t0": 8.119,
+   "t1": 9.519,
+   "words": [
+    {
+     "w": "and",
+     "t0": 8.119,
+     "t1": 8.321
+    },
+    {
+     "w": "struck",
+     "t0": 8.321,
+     "t1": 8.659
+    },
+    {
+     "w": "one",
+     "t0": 8.659,
+     "t1": 8.861
+    },
+    {
+     "w": "match.",
+     "t0": 8.861,
+     "t1": 9.199
+    }
+   ],
+   "phrases": [
+    {
+     "text": "and struck one match.",
+     "t0": 8.119,
+     "t1": 9.199
+    }
+   ]
+  }
+ ]
+}

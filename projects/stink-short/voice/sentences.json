@@ -1,0 +1,83 @@
+{
+ "duration": 51.461,
+ "sentences": [
+  {
+   "line": 0,
+   "text": "These grown men are soaking Parliament's curtains in bleach. Not to clean them. Just to survive.",
+   "t0": 0.0,
+   "t1": 4.156
+  },
+  {
+   "line": 1,
+   "text": "You see, it's London, 1858. And every single toilet in the city flushes straight into the River Thames.",
+   "t0": 4.286,
+   "t1": 9.72
+  },
+  {
+   "line": 2,
+   "text": "Then comes the hottest summer in years. And the river starts cooking.",
+   "t0": 9.85,
+   "t1": 12.95
+  },
+  {
+   "line": 3,
+   "text": "Like soup. Poop soup!",
+   "t0": 13.08,
+   "t1": 14.299
+  },
+  {
+   "line": 4,
+   "text": "The smell gets so bad, they call it the Great Stink. Fish are holding their breath.",
+   "t0": 14.449,
+   "t1": 18.036
+  },
+  {
+   "line": 5,
+   "text": "And guess who built their office right on the riverbank? The British Parliament.",
+   "t0": 18.166,
+   "t1": 21.324
+  },
+  {
+   "line": 6,
+   "text": "Lawmakers gag. They tie handkerchiefs over their faces. Some just sprint for the door.",
+   "t0": 21.454,
+   "t1": 25.343
+  },
+  {
+   "line": 7,
+   "text": "Back then, doctors believed bad smells caused disease. So these guys think the air is literally trying to murder them.",
+   "t0": 25.473,
+   "t1": 31.128
+  },
+  {
+   "line": 8,
+   "text": "For years, they had argued about fixing the sewers. Now? Eighteen days. Law passed.",
+   "t0": 31.258,
+   "t1": 35.516
+  },
+  {
+   "line": 9,
+   "text": "An engineer named Joseph Bazalgette builds over a thousand miles of sewers.",
+   "t0": 35.646,
+   "t1": 39.652
+  },
+  {
+   "line": 10,
+   "text": "And after one last outbreak, cholera never hits London again.",
+   "t0": 39.782,
+   "t1": 42.916
+  },
+  {
+   "line": 11,
+   "text": "But here's the twist. Smells never caused cholera. Dirty water did.",
+   "t0": 43.046,
+   "t1": 46.425
+  },
+  {
+   "line": 12,
+   "text": "They were completely wrong, and they saved London anyway. By accident. Because it stank.",
+   "t0": 46.555,
+   "t1": 50.731
+  }
+ ]
+}
