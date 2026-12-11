@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import { GradeParams } from "../../lighthouse/grade";
 
-export type StinkLight = "day" | "interior" | "tunnel" | "clean" | "night" | "cellar";
+export type StinkLight = "day" | "interior" | "tunnel" | "clean" | "night" | "cellar" | "sunset" | "school";
 export type Preset = {
   skyTop: string; skyMid: string; skyHor: string; sunGlow: string; cloudLit: string; cloudShade: string; cloudCover: number; sunDisc: number;
   keyAz: number; keyEl: number; keyCol: string; keyI: number;
@@ -68,6 +68,22 @@ export const PRESETS: Record<StinkLight, Preset> = {
     hdri: "soft", envI: 0.3, fog: "#4a3048", fogNear: 10, fogFar: 60,
     practical: 1, pointLights: 4, shaft: 0,
     grade: GRADE_STINK_TUN, bloom: { intensity: 1.0, threshold: 0.8 }, exposure: 1.05, charTint: [1.08, 0.94, 0.86],
+  },
+  // "The Last Nugget": rooftop at golden hour. Low sun behind the fighters (toward -z), peach horizon, magenta mid, indigo top.
+  sunset: {
+    skyTop: "#2c2f7a", skyMid: "#b0508a", skyHor: "#ffb060", sunGlow: "#ffd090", cloudLit: "#ffc08a", cloudShade: "#8a4a8a", cloudCover: 0.42, sunDisc: 1,
+    keyAz: 196, keyEl: 9, keyCol: "#ffb06a", keyI: 3.2, hemiSky: "#8a7ad8", hemiGround: "#7a4050", hemiI: 1.25,
+    hdri: "soft", envI: 0.35, fog: "#e08a7a", fogNear: 70, fogFar: 520,
+    practical: 0.6, pointLights: 0, shaft: 0,
+    grade: GRADE_STINK_DAY, bloom: { intensity: 0.8, threshold: 0.82 }, exposure: 1.02, charTint: [1.1, 0.96, 0.9],
+  },
+  // flashback school cafeteria (graded sepia in the compositor)
+  school: {
+    skyTop: "#3268c4", skyMid: "#4f80d1", skyHor: "#a6b2dc", sunGlow: "#fff0d8", cloudLit: "#fffaf2", cloudShade: "#a9a8d2", cloudCover: 0.4, sunDisc: 0,
+    keyAz: 20, keyEl: 40, keyCol: "#fff0d8", keyI: 3.0, hemiSky: "#c8d0f0", hemiGround: "#9a8a80", hemiI: 1.8,
+    hdri: "soft", envI: 0.5, fog: "#c8c8d0", fogNear: 30, fogFar: 200,
+    practical: 1, pointLights: 2, shaft: 0,
+    grade: GRADE_STINK_INT, bloom: { intensity: 0.6, threshold: 0.86 }, exposure: 1.0, charTint: [1.0, 1.0, 1.0],
   },
 };
 

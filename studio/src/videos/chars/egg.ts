@@ -31,13 +31,13 @@ const len = (a: P2) => Math.hypot(a[0], a[1]);
 const L2 = (a: P2, b: P2, t: number): P2 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
 
 // ---------------------------------------------------------------- types
-export type EggHatKind = "none" | "tophat" | "bowler" | "flatcap" | "boater" | "bonnet" | "cap";
+export type EggHatKind = "none" | "tophat" | "bowler" | "flatcap" | "boater" | "bonnet" | "cap" | "crown";
 export type EggHat = { kind: EggHatKind; col: string; band?: string; h?: number; tilt?: number; stripes?: string };
-export type EggHairKind = "none" | "back" | "side" | "bald" | "curly" | "bun" | "fringe" | "parted";
+export type EggHairKind = "none" | "back" | "side" | "bald" | "curly" | "bun" | "fringe" | "parted" | "spiky";
 export type EggMoustache = { kind: "walrus" | "handlebar" | "big" | "curl" | "pencil"; col: string };
 export type EggSpec = {
   id: string; seed: number;
-  kind?: "person" | "fish" | "germ";
+  kind?: "person" | "fish" | "germ" | "pigeon";
   /** whole figure scale about the soles (kid ~.78) */
   scale?: number;
   /** head size multiplier (kid 1.1: big head on a small body) */
@@ -64,7 +64,7 @@ export type EggMode = "stand" | "walk" | "run" | "point" | "wring" | "hold-nose"
 export type EggExpr = "neutral" | "happy" | "smug" | "gag" | "disgust" | "shocked" | "panic" | "angry" | "wink" | "proud" | "shrug"
   | "worried" | "sad" | "laugh" | "determined" | "talk" | "bored";
 export type EggProp = "hanky" | "paddle" | "gavel" | "plans" | "shovel" | "parasol" | "newspaper" | "stamp" | "tophat" | "curtain" | "bag"
-  | "wheelbarrow" | "cane" | "bucket" | "tally" | "none";
+  | "wheelbarrow" | "cane" | "bucket" | "tally" | "fries" | "nugget" | "none";
 export type EggMouthOv = "closed" | "mid" | "open" | "wide" | "oo";
 export type EggPose = {
   mode?: EggMode; phase?: number; expr?: EggExpr;
@@ -568,6 +568,22 @@ const hairIn = (H: HeadCtx, pts: P2[]) => {
   });
 };
 
+/** anime spiky hair: a crown of spikes over the top of the skull + a jagged fringe (drawn over the outline) */
+const spikyHair = (H: HeadCtx) => {
+  const { g, W, HH, u, f } = H, col = H.s.hair!.col, ol = H.ol, n = 7, q: P2[] = [];
+  const lean = f ? 0.16 * W : 0.05 * W;
+  for (let i = 0; i <= n * 2; i++) {
+    const t = i / (2 * n), a = rad(188 + 164 * t), peak = i % 2 === 1;
+    const R = peak ? 1.42 + 0.08 * Math.sin(i * 2.3) : 0.98;
+    const k = Math.sin(t * Math.PI);
+    q.push([Math.cos(a) * 0.52 * W * R + (peak ? lean * (0.4 + k) : 0), -0.05 * HH + Math.sin(a) * 0.5 * HH * R]);
+  }
+  for (let i = 0; i <= 8; i++) { const t = i / 8, x = lerp(0.5 * W, -0.5 * W, t); q.push([x + (f ? 0.04 * W : 0), -0.27 * HH + (i % 2 ? 0.11 * HH : 0) + 0.03 * HH * Math.abs(x / W)]); }
+  shape(g, q, col, ol);
+  const hi = mixC(col, "#ffffff", 0.35);
+  g.globalAlpha = 0.6; taperStroke(g, [[-0.3 * W, -0.42 * HH], [-0.12 * W, -0.52 * HH], [0.1 * W, -0.5 * HH]], 1 * u, 3.4 * u, 1 * u, hi); g.globalAlpha = 1;
+};
+
 /** hats (head-local coords, drawn after the outline so they overlap it) */
 const hatDraw = (H: HeadCtx) => {
   const h = H.s.hat; if (!h || h.kind === "none") return;
@@ -617,6 +633,18 @@ const hatDraw = (H: HeadCtx) => {
       const peak: P2[] = [...quadPts([px - 0.36 * W, 2 * u], [px + 0.06 * W, 9 * u], [px + 0.48 * W * (f ? 1.05 : 0.8), 0], 12), ...quadPts([px + 0.48 * W * (f ? 1.05 : 0.8), 0], [px + 0.08 * W, 15 * u], [px - 0.36 * W, 2 * u], 12).slice(1)];
       shape(g, peak, dk, ol);
       gloss([[-0.32 * W, -0.12 * HH], [-0.2 * W, -0.26 * HH], [-0.05 * W, -0.31 * HH]], 3.2 * u);
+      break;
+    }
+    case "crown": { // a gold king's crown: band + 5 points with ball tips, red jewels
+      const bw = 0.42 * W, bh = 0.13 * HH, ph = 0.3 * HH, q: P2[] = [[-bw, 4 * u]];
+      for (let i = 0; i <= 8; i++) { const x = lerp(-bw, bw, i / 8); q.push([x, i % 2 === 0 ? -bh - ph : -bh]); }
+      q.push([bw, 4 * u]);
+      shape(g, q, col, ol);
+      clipTo(g, q, () => { fillP(g, [[-W, -bh + 2 * u], [W, -bh + 2 * u], [W, 6 * u], [-W, 6 * u]], band); });
+      strokeP(g, q, ol, EGG_INK, true);
+      for (let i = 0; i <= 8; i += 2) { const x = lerp(-bw, bw, i / 8); disc(g, [x, -bh - ph - 1 * u], 4.2 * u, EGG_INK); disc(g, [x, -bh - ph - 1 * u], 3 * u, col); }
+      for (const x of [-0.22 * W, 0, 0.22 * W]) { disc(g, [x, -bh * 0.35], 4.2 * u, EGG_INK); disc(g, [x, -bh * 0.35], 3 * u, x === 0 ? "#d02a3a" : "#2a8ad0"); }
+      gloss([[-0.3 * W, -bh - ph * 0.3], [-0.26 * W, -bh - ph * 0.8]], 3 * u);
       break;
     }
     case "boater": {
@@ -746,6 +774,7 @@ const drawHead = (g: G, s: EggSpec, o: EggPose, hx: number, hy: number, W: numbe
     shape(g, [[kx, ytop + 5 * u], [kx - 8 * u, ytop + 14 * u], [kx - 2 * u, ytop + 13 * u]], mc, ol * 0.6);
     if (s.face?.moustache) { /* hidden */ }
   }
+  if (s.hair?.kind === "spiky") spikyHair(H);
   hatDraw(H);
   // ---- extras
   const sweat = o.sweat ?? fd.sweat ?? 0;
@@ -1023,6 +1052,16 @@ const drawProp = (g: G, r: Rig, s: EggSpec, o: EggPose, kind: EggProp | null, ba
       disc(g, H, r.hand, EGG_INK);
       break;
     }
+    case "fries": { // red carton of fries held up
+      if (back) return;
+      const c: P2 = [H[0] + 2 * u, H[1] - 14 * u];
+      for (let k = 0; k < 7; k++) { const x = c[0] - 12 * u + k * 4 * u, h = 16 + (k * 7) % 9; shape(g, [[x - 1.6 * u, c[1]], [x + 1.6 * u, c[1]], [x + 1.6 * u + (k - 3) * 0.6 * u, c[1] - h * u], [x - 1.6 * u + (k - 3) * 0.6 * u, c[1] - h * u]], "#f6cc3a", ol * 0.45); }
+      const q: P2[] = [[c[0] - 16 * u, c[1] - 4 * u], [c[0] + 16 * u, c[1] - 4 * u], [c[0] + 11 * u, c[1] + 22 * u], [c[0] - 11 * u, c[1] + 22 * u]];
+      shape(g, q, "#e23a3a", ol); disc(g, [c[0], c[1] + 9 * u], 4.5 * u, "#f6cc3a");
+      disc(g, H, r.hand, EGG_INK);
+      break;
+    }
+    case "nugget": { if (back) return; disc(g, H, r.hand, EGG_INK); shape(g, ellPts(H[0] + 6 * u, H[1] - 8 * u, 10 * u, 7 * u, 0, 360, 16), "#e0962e", ol * 0.6); break; }
     case "cane": if (back) return; pole(H, [H[0] + 0.06 * r.W, 975 - 2 * u], 3 * u, "#6a4430"); disc(g, H, r.hand * 1.05, "#e0b060"); break;
     case "bucket": {
       if (back) return;
@@ -1141,6 +1180,39 @@ const drawFish = (g: G, s: EggSpec, o: EggPose) => {
   if ((o.stink ?? 0) > 0) stinkLines(g, [c[0] - 40, c[1] - 140], 240, 160, u, tick, o.stink ?? 0, s.seed);
 };
 
+/** pigeon: grey body, iridescent neck, orange eye, pink feet. mode "jump" = flying (wings flap by phase), else walking/pecking.
+ *  prop "nugget" = a nugget in the beak. Faces +x (mirror with facing -1). */
+const drawPigeon = (g: G, s: EggSpec, o: EggPose) => {
+  const mode = o.mode ?? "stand", ph = o.phase ?? 0, u = 2.72, ol = 3.7 * u, fly = mode === "jump", TWO = Math.PI * 2;
+  const GREY = "#9aa0b4", DK = "#6a6e86", NECK = "#4a8a7a", NECK2 = "#7a4a9a";
+  const bob = fly ? 14 * Math.sin(TWO * ph) : 0, peck = !fly && mode !== "stand" ? Math.max(0, Math.sin(TWO * ph)) : 0;
+  const c: P2 = [300, (fly ? 600 : 760) + bob];
+  if (!fly) for (const sd of [-1, 1]) { const hip: P2 = [c[0] + sd * 22, c[1] + 70], ft: P2 = [c[0] + sd * 22 + 10, 965]; strokeP(g, [hip, ft], 3.4 * u, "#d86a7a"); strokeP(g, [ft, [ft[0] + 22, ft[1] + 4]], 2.6 * u, "#d86a7a"); }
+  const wingA = fly ? -0.9 + 1.5 * (0.5 + 0.5 * Math.sin(TWO * ph)) : 0;
+  const wing = (back: boolean) => {
+    g.save(); g.translate(c[0] - 10, c[1] - 30); g.rotate((back ? -0.25 : 0) + (fly ? -wingA : 0.1));
+    const L = fly ? 230 : 150, q: P2[] = [[0, 0], ...quadPts([0, 0], [-L * 0.5, fly ? -70 : -30], [-L, fly ? -10 : 20], 10).slice(1), ...quadPts([-L, fly ? -10 : 20], [-L * 0.45, 40], [10, 40], 10).slice(1)];
+    shape(g, q, back ? DK : GREY, ol); clipTo(g, q, () => { for (const k of [0.55, 0.75]) strokeP(g, [[-L * k, -20], [-L * k + 10, 40]], 7 * u, "#40445a"); }); strokeP(g, q, ol, EGG_INK, true);
+    g.restore();
+  };
+  if (fly) wing(true);
+  // tail
+  shape(g, [[c[0] - 110, c[1] - 6], [c[0] - 210, c[1] + 26], [c[0] - 200, c[1] + 54], [c[0] - 100, c[1] + 34]], "#5a5e76", ol);
+  const body = ellPts(c[0], c[1], 125, 78, 0, 360, 40);
+  shape(g, body, GREY, ol);
+  clipTo(g, body, () => { fillP(g, ellPts(c[0] + 20, c[1] + 50, 120, 50), "#b4b8c8"); });
+  strokeP(g, body, ol, EGG_INK, true);
+  // neck + head (pecks forward/down)
+  const hx = c[0] + 105 + peck * 40, hy = c[1] - 95 + peck * 95;
+  const neck: P2[] = [[c[0] + 40, c[1] - 50], [hx - 30, hy + 10], [hx + 20, hy + 30], [c[0] + 110, c[1] + 10]];
+  shape(g, neck, NECK, ol); clipTo(g, neck, () => fillP(g, ellPts(c[0] + 95, c[1] - 10, 40, 30), NECK2));
+  const head = ellPts(hx, hy, 48, 44, 0, 360, 30); shape(g, head, "#8a90a8", ol);
+  disc(g, [hx + 14, hy - 10], 11 * u * 0.42, "#ff9a2a"); disc(g, [hx + 16, hy - 10], 5 * u * 0.5, EGG_INK); disc(g, [hx + 13, hy - 13], 1.2 * u, "#ffffff");
+  const bk: P2[] = [[hx + 38, hy - 4], [hx + 82, hy + 6], [hx + 40, hy + 14]]; shape(g, bk, "#3a3640", ol * 0.6); disc(g, [hx + 40, hy - 6], 6, "#f2f0f4");
+  if (o.prop === "nugget") shape(g, ellPts(hx + 82, hy + 14, 34, 24, 0, 360, 18), "#e0962e", ol * 0.7);
+  if (fly) wing(false); else wing(false);
+};
+
 const drawGerm = (g: G, s: EggSpec, o: EggPose) => {
   const G0 = s.germ ?? { col: "#8fd14f", spot: "#6aae3a" };
   const mode = o.mode ?? "stand", ph = o.phase ?? 0, tick = o.tick ?? 0, u = 2.72, ol = 3.7 * u, TWO = Math.PI * 2;
@@ -1191,6 +1263,7 @@ export function drawEgg(p: Pen | CanvasRenderingContext2D, s: EggSpec, o: EggPos
   g.lineCap = "round"; g.lineJoin = "round";
   if (s.kind === "fish") { drawFish(g, s, o); g.restore(); return; }
   if (s.kind === "germ") { drawGerm(g, s, o); g.restore(); return; }
+  if (s.kind === "pigeon") { drawPigeon(g, s, o); g.restore(); return; }
   const r = rigOf(s, o);
   const C: P2 = [r.cx, r.hipY];
   const armI = (i: number) => drawArm(g, r, i, s);
@@ -1220,7 +1293,7 @@ export function drawEgg(p: Pen | CanvasRenderingContext2D, s: EggSpec, o: EggPos
 const toOut = (s: EggSpec, o: EggPose, q: P2): P2 => { const S = S_OF(s), m = (o.facing ?? 0) < 0 ? -1 : 1; return [300 + (q[0] - 300) * S * m, 975 + (q[1] - 975) * S]; };
 /** hands and the held prop's working point (design units, final card coords) */
 export function eggHandPos(s: EggSpec, o: EggPose = {}): { left: P2; right: P2; main: P2; prop: P2 } {
-  if (s.kind === "fish" || s.kind === "germ") { const q = toOut(s, o, [420, 600]); return { left: q, right: q, main: q, prop: q }; }
+  if (s.kind === "fish" || s.kind === "germ" || s.kind === "pigeon") { const q = toOut(s, o, [420, 600]); return { left: q, right: q, main: q, prop: q }; }
   const r = rigOf(s, o), A = toOut(s, o, r.hd[0]), B = toOut(s, o, r.hd[1]);
   const mirror = (o.facing ?? 0) < 0;
   let pp = r.hd[1];

@@ -7,6 +7,7 @@ import type { CastItem } from "../common/film";
 import type { Pen } from "../lighthouse/toon";
 import { drawEgg, eggHandPos, eggAlive, type EggPose, type EggMode, type EggExpr, type EggProp } from "../chars/egg";
 import { londonCast } from "../chars/london";
+import { NUGGET_EGG } from "../chars/nugget";
 
 export type StinkItem = CastItem & {
   gag?: number; anger?: number; mask?: boolean | string; sweat?: number; stink?: number; steam?: number; tears?: boolean;
@@ -19,7 +20,7 @@ const MODE_ALIAS: Record<string, EggMode> = { holdnose: "hold-nose", nose: "hold
 const EXPRS = new Set<EggExpr>(["neutral", "happy", "smug", "gag", "disgust", "shocked", "panic", "angry", "wink", "proud", "shrug", "worried", "sad", "laugh", "determined", "talk", "bored"]);
 const EXPR_ALIAS: Record<string, EggExpr> = { smile: "happy", grin: "happy", relief: "happy", shock: "shocked", scared: "panic", fear: "panic", stern: "angry", shout: "angry",
   sour: "disgust", grim: "determined", awe: "shocked", tired: "bored", pained: "worried", grief: "sad", strain: "gag", hold: "gag", sick: "gag" };
-const PROPS = new Set<EggProp>(["hanky", "paddle", "gavel", "plans", "shovel", "parasol", "newspaper", "stamp", "tophat", "curtain", "bag", "wheelbarrow", "cane", "bucket", "tally", "none"]);
+const PROPS = new Set<EggProp>(["hanky", "paddle", "gavel", "plans", "shovel", "parasol", "newspaper", "stamp", "tophat", "curtain", "bag", "wheelbarrow", "cane", "bucket", "tally", "fries", "nugget", "none"]);
 const PROP_ALIAS: Record<string, EggProp> = { handkerchief: "hanky", hankie: "hanky", hat: "tophat", blueprint: "plans", paper: "newspaper", barrow: "wheelbarrow", sheet: "curtain", cloth: "curtain" };
 const deg = (r?: number) => Math.round(((r ?? 0) * 180) / Math.PI);
 
@@ -28,7 +29,7 @@ export const exprOf = (e?: string): EggExpr => (!e ? "neutral" : EXPRS.has(e as 
 const propOf = (h?: string | null): EggProp | null | undefined => (h === undefined ? undefined : h === null ? null : h === "mask" ? undefined : PROPS.has(h as EggProp) ? (h as EggProp) : PROP_ALIAS[h] ?? null);
 const seedOf = (who: string) => { let h = 7; for (const c of who) h = (h * 31 + c.charCodeAt(0)) % 9973; return h; };
 
-export const specOf = (who: string) => londonCast(who);
+export const specOf = (who: string) => NUGGET_EGG[who] ?? londonCast(who);
 /** authored pose -> EggPose with the alive layer applied for frame f */
 export function poseOf(it: StinkItem, f = 0): EggPose {
   const spec = specOf(it.who);
