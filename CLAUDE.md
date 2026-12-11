@@ -13,6 +13,8 @@ Goal: post ONE new ~45-60 s vertical animated short to the owner's YouTube chann
    Reuse existing sets/props/characters where they fit; build only what the story needs.
 4. Voice: natural, happy, young male, NO effects (no pitch shift, no time-stretch, no reverb).
    - Prefer the ElevenLabs connector (check account_get_usage first: script characters must fit the remaining credits).
+     ElevenLabs reads ~2.3 words/s (a 150-word script came out 72 s). Voice FIRST, then time the animation to the voice;
+     keep it ~110-120 words for <=55 s. Never speed it up more than 1.1x.
    - Else Kokoro `am_eric` spoken at the needed speed natively (projects/stink-short/voice/kok_final.py). Never clone a real person.
    - Whisper-check every line (asr.py); retake any misheard word.
 5. Captions ON (min 0.25 s per card), synthesized music + SFX, -16 LUFS.
